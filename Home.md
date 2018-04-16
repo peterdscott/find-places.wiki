@@ -25,6 +25,20 @@ From a Terminal window (“command prompt” in Windows), execute the JAR:
 An overview of the microservice implementation is shown below:
 ![](https://github.com/peterdscott/find-places/blob/master/images/overall-flow.png)
 
+REST findvenues GET requests are received by the findServices method in FindVenuesController in the controller subpackage.
+
+A findvenues GET request is processed as follows:
+
+1. A FindVenuesSearchRequest command object is built from the request details received and is passed to the service tier by invoking the searchVenues method in FindVenuesService in the service subpackage.
+2. The request is forwarded to the Foursquare client, FoursquareFindVenues in the repository subpackage. A Foursquare v2/venues/explore GET request is built and passed to a Spring reactive web WebClient and is sent to Foursquare. The call is synchronous and blocking in this implementation however a production implementation should use an asynchronous call with a callback to optimise throughput and prevent “bottlenecks” if in the future requests are sent to a number of different location services data providers.
+3. The response received is unmarshalled from the Foursquare JSON response to a VenuesDto object 
+by a call to the unmarshall method in FoursquareUnmarshaller in the unmarshall package.
+4. The VenuesDto is returned to the FindVenuesService searchVenues method, which maps it to a FindVenuesResponse object used by the controller to build the JSON response to the microservice client. The purpose of this is to maintain a separation between external data service provider formats and the response format supported by this microservice.
+
+The following support classes are implemented:
+* VenuesSearchApplication, the Spring Boot main class.
+* ApplicationConfig, set up the Beans and other configuration for this microservice.
+* SwaggerConfig, set up for Swagger and the Swagger UI. 
 
 
 # Testing
