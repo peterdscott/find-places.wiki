@@ -23,6 +23,8 @@ From a Terminal window (“command prompt” in Windows), execute the JAR:
 
 # Design Overview
 An overview of the microservice implementation is shown below:
-![GitHub Logo](/images/overall-flow.png)
+![](https://github.com/peterdscott/find-places/blob/master/images/overall-flow.png)
+
+
 
 # Testing
