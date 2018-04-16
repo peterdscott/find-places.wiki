@@ -21,6 +21,10 @@ From a Terminal window (“command prompt” in Windows), execute the JAR:
 
 <*path*> is the path to the directory containing the JAR.
 
+# Example Requests And Response Payloads
+
+
+
 # Design Overview
 An overview of the microservice implementation is shown below:
 ![](https://github.com/peterdscott/find-places/blob/master/images/overall-flow.png)
@@ -42,3 +46,12 @@ The following support classes are implemented:
 
 
 # Testing
+For this implementation a single, example, unit test class has been implemented:
+![](https://github.com/peterdscott/find-places/blob/master/images/unit-test-overview.png)
+
+The test class instantiates a Wiremock server executing within the same JVM (Java Virtual Machine) listening on a different port number to emulate the Foursquare location data service. The Wiremock server is configured to return the same message content on each call for a given test so the content of the VenuesDto can be checked.
+
+This test class in effect includes three classes under test within its scope: FoursquareUnmarshaller  and as shown in the diagram FindVenuesService and FoursquareFindVenues. In a future implementation:
+* The tests in FindVenuesServiceTest would be moved to Cucumber or JBehave automated integration test classes.
+* Many more tests are required to cover errors and exceptions.
+* Unit tests would test a single class under test with a unit test class implemented for every application class. 
