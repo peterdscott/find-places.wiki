@@ -23,6 +23,34 @@ From a Terminal window (“command prompt” in Windows), execute the JAR:
 
 # Example Requests And Response Payloads
 
+These examples and other requests can be tried when the micro service is running, see above, by navigating in your browser to: ```http://localhost:8080/swagger-ui.html```
+
+This is a request for shops in Sevenoaks in Kent, south east England. The radius was not provided so the default of 250 metres was used by Foursquare:
+
+![](https://github.com/peterdscott/find-places/blob/master/images/example-1-request.png)
+
+Seven shops were returned:
+
+![](https://github.com/peterdscott/find-places/blob/master/images/example-1-response.png)
+
+This is the same request but with a radius of 2000 metres:
+
+![](https://github.com/peterdscott/find-places/blob/master/images/example-2-request.png)
+
+10 shops were returned:
+
+![](https://github.com/peterdscott/find-places/blob/master/images/example-2-response.png)
+
+In the existing implementation a hard coded limit of 10 is sent to Foursquare. This could be changed by either implementing a new findvenues GET request query parameter or a new application property.
+
+This is a request for coffee within 2000 metres of Sevenoaks:
+
+![](https://github.com/peterdscott/find-places/blob/master/images/example-3-request.png)
+
+Six establishments were returned:
+
+![](https://github.com/peterdscott/find-places/blob/master/images/example-3-response.png)
+
 
 
 # Design Overview
